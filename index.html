@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Cahaya di Malam Natal Desa Cemara</title>
+<meta name="claude:search" content="Paket fisika bertema Natal dalam satu halaman: game gerak parabola meluncurkan kado ke cerobong, game kereta luncur terbang menjatuhkan kado, lima mini-simulasi (lampu seri, energi, gema, kalor, Hukum Newton), cerita lengkap, dan kuis. Tampilan malam bersalju.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#EAF1F8;--panel:#FFF;--text:#14202E;--muted:#4B5B6E;--accent:#C0392B;--good:#1E8E5A;--line:#C9D6E3;--warm:#E0A100}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1424;--panel:#14223A;--text:#EEF3FA;--muted:#9FB2C8;--accent:#E5533D;--good:#3CC283;--line:#27395A;--warm:#F5C84C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1424;--panel:#14223A;--text:#EEF3FA;--muted:#9FB2C8;--accent:#E5533D;--good:#3CC283;--line:#27395A;--warm:#F5C84C;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:16px 14px 40px}
+h1{font-family:Georgia,serif;font-size:clamp(1.4rem,5vw,2.2rem);margin:0;text-align:center}
+.sub{text-align:center;color:var(--muted);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin:4px 0 12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+.tab{flex:0 0 auto;font:inherit;font-weight:600;font-size:.85rem;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+canvas{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#0B1424;touch-action:manipulation}
+.panel,.p{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+.p h2{margin:0 0 4px;font-family:Georgia,serif;font-size:1.15rem}.p .d{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+@media(max-width:560px){.ctl{grid-template-columns:1fr}}
+label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted)}label b{color:var(--text)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--accent);color:#fff}
+button.fw{width:100%;margin-top:12px}button.g{background:var(--good)}button.o{background:transparent;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1;min-width:130px}
+.msg{margin-top:10px;font-weight:600;min-height:1.5em}.info,.hint{color:var(--muted);font-size:.86rem;margin-top:6px}
+.chk{display:flex;gap:8px;justify-content:flex-start;margin-top:10px}
+.stage{margin:12px 0;border-radius:10px;background:#0E1A2E;padding:10px;overflow:hidden;position:relative;min-height:90px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.box small{display:block;color:var(--muted);font-size:.75rem}.box b{font-size:1.1rem;color:var(--good)}
+.f{font-family:Georgia,serif;font-size:.92rem;color:var(--muted);margin-top:8px}.note{color:var(--warm);font-size:.85rem;margin-top:6px;min-height:1.2em}
+.bulbs{display:flex;flex-wrap:wrap;gap:4px}.bulb{width:14px;height:14px;border-radius:50%;background:#444;transition:.3s}
+.bulb.on{color:#FFD866;background:currentColor;box-shadow:0 0 8px currentColor;animation:glow 1.4s ease-in-out infinite}
+.bulb.on:nth-child(4n+1){color:#FF7A7A}.bulb.on:nth-child(4n+2){color:#8CE99A;animation-delay:.3s}.bulb.on:nth-child(4n+3){color:#8CC8FF;animation-delay:.6s}.bulb.on:nth-child(4n){animation-delay:.9s}
+@keyframes glow{0%,100%{box-shadow:0 0 3px currentColor;filter:brightness(.8)}50%{box-shadow:0 0 14px 4px currentColor;filter:brightness(1.25)}}
+.bulb.bad{background:#222;border:1px solid #888;animation:spark .5s steps(2,end) infinite}
+@keyframes spark{0%{background:#FF8A3D;box-shadow:0 0 12px #FF8A3D}100%{background:#222;box-shadow:none}}
+.tree{position:absolute;left:50%;bottom:6px;font-size:84px;line-height:1;transform:translateX(-50%)}
+.starg{filter:drop-shadow(0 0 8px gold);animation:pulse 1.2s ease-in-out infinite;z-index:2}
+@keyframes pulse{50%{filter:drop-shadow(0 0 18px gold) brightness(1.25)}}
+.ring{position:absolute;top:45%;width:26px;height:26px;margin-top:-13px;border:2px solid rgba(255,255,255,.85);border-radius:50%;pointer-events:none}
+.cup{position:relative;text-align:center;font-size:44px;line-height:1.1;margin-bottom:6px}
+.sm{position:absolute;top:-6px;left:50%;width:6px;height:20px;border-radius:6px;background:rgba(255,255,255,.6);animation:rise 2s ease-in infinite}
+.sm:nth-child(1){margin-left:-16px}.sm:nth-child(2){margin-left:-2px}.sm:nth-child(3){margin-left:12px}
+@keyframes rise{0%{transform:translateY(10px) scaleY(.6);opacity:0}30%{opacity:var(--steam,1)}100%{transform:translateY(-34px) scaleY(1.3);opacity:0}}
+#tnow{font-size:.9rem;color:#FFC9B8;font-weight:700}
+.track{position:absolute;left:0;right:0;bottom:8px;height:6px;background:repeating-linear-gradient(90deg,#8aa 0 14px,transparent 14px 28px)}
+.ab{position:absolute;color:#fff;font-size:.8rem}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));z-index:10}
+.modal.open{display:flex}
+.mb{background:var(--panel);color:var(--text);max-width:560px;width:100%;max-height:85vh;overflow:auto;border-radius:14px;padding:20px;border:1px solid var(--line)}
+.mb h2{margin:0 0 6px;font-family:Georgia,serif;font-size:1.25rem}.mb p{margin:0 0 10px}
+.opt{display:block;width:100%;text-align:left;margin-top:8px;background:transparent;color:var(--text);border:1px solid var(--line);font-weight:500}
+.opt.ok{border-color:var(--good);background:rgba(60,194,131,.18)}.opt.no{border-color:var(--accent);background:rgba(229,83,61,.18)}
+.exp{margin-top:10px;font-size:.9rem;color:var(--muted)}.skor{font-weight:700;color:var(--good)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Cahaya di Malam Natal Desa Cemara</h1>
+<div class="sub">Paket Fisika Natal &middot; g = 10 m/s&sup2;</div>
+<div class="tabs" id="nav"></div>
+
+<section class="m" data-t="🎯 Misi Kado">
+ <canvas id="c1" width="900" height="500"></canvas>
+ <div class="panel">
+  <div class="ctl" data-sl="g1a|Sudut Pelontar|°|5|85|1|45;g1v|Kecepatan Awal|m/s|10|100|1|70;g1d|Jarak Mendatar Cerobong|m|150|900|10|500;g1h|Jarak Vertikal Cerobong|m|0|300|10|200"></div>
+  <button class="fw" id="fire">🎁 LUNCURKAN KADO</button>
+  <div class="msg" id="m1">Atur sudut dan kecepatan, lalu luncurkan kado ke cerobong.</div>
+  <div class="info" id="i1">Kado terkirim: 0</div>
+ </div>
+</section>
+
+<section class="m" data-t="🦌 Kereta Luncur">
+ <canvas id="c2" width="900" height="420"></canvas>
+ <div class="panel">
+  <div class="ctl" data-sl="g2v|Kecepatan kereta|m/s|10|40|1|20;g2h|Ketinggian terbang|m|40|120|5|80"></div>
+  <label class="chk"><input type="checkbox" id="hn" checked> Tampilkan petunjuk jarak jatuh</label>
+  <div class="hint" id="hint"></div>
+  <div class="row"><button class="fw" id="drop2">🎁 JATUHKAN KADO</button><button class="fw o" id="again">Main Lagi</button></div>
+  <div class="msg" id="m2"></div>
+  <div class="info">Skor: <b id="sc2" style="color:var(--good)">0</b> / 5 &middot; ketuk layar atau tekan Spasi untuk menjatuhkan kado</div>
+ </div>
+</section>
+
+<section class="m" data-t="🔬 Mini-Simulasi" id="sim">
+ <div class="tabs" id="sub"></div>
+
+ <div class="p" data-t="1. Lampu Seri"><h2>1. Lampu yang Padam</h2><p class="d">Rangkaian seri: tegangan dijumlahkan dan satu bohlam putus mematikan semuanya.</p>
+  <div class="ctl" data-sl="s1n|Jumlah bohlam||10|100|1|55;s1v|Tegangan tiap bohlam|V|1|8|0.5|4"></div>
+  <label class="chk"><input type="checkbox" id="s1x"> Ada satu bohlam putus</label>
+  <div class="stage"><div class="bulbs" id="bulbs"></div></div>
+  <div class="out"><div class="box"><small>Tegangan total</small><b id="o1a"></b></div><div class="box"><small>Daya (I = 0,1 A)</small><b id="o1b"></b></div><div class="box"><small>Energi 5 jam</small><b id="o1c"></b></div></div>
+  <div class="f">V = n × V<sub>b</sub> | P = V × I | E = P × t</div><div class="note" id="nt1"></div></div>
+
+ <div class="p" data-t="2. Bintang"><h2>2. Bintang di Puncak Pohon</h2><p class="d">Usaha mengangkat bintang tersimpan sebagai energi potensial, lalu berubah menjadi energi kinetik saat jatuh.</p>
+  <div class="ctl" data-sl="s2m|Massa bintang|kg|0.1|2|0.1|0.5;s2h|Ketinggian|m|0.5|4|0.1|2.4"></div>
+  <div class="stage" style="height:190px"><div class="tree">🎄</div><div id="star" class="starg" style="position:absolute;left:50%;margin-left:-14px;font-size:28px">⭐</div><div id="sv" class="ab" style="left:10px;top:8px">Tekan tombol untuk menjatuhkan bintang.</div><div style="position:absolute;left:0;right:0;bottom:0;height:6px;background:#E8F0F8"></div></div>
+  <button id="d2">Jatuhkan bintang</button>
+  <div class="out"><div class="box"><small>Energi potensial</small><b id="o2a"></b></div><div class="box"><small>Kecepatan saat tiba</small><b id="o2b"></b></div></div>
+  <div class="f">Ep = m × g × h | v = √(2gh)</div></div>
+
+ <div class="p" data-t="3. Gema"><h2>3. Lonceng dan Gema dari Bukit</h2><p class="d">Gema menempuh jarak pergi dan pulang, sehingga jarak bukit setengah dari jarak tempuh bunyi.</p>
+  <div class="ctl" data-sl="s3t|Waktu gema|s|0.5|6|0.1|2;s3f|Frekuensi lonceng|Hz|100|1000|10|440"></div>
+  <div class="stage" id="st3" style="height:130px"><div id="bell" style="position:absolute;left:14px;top:50%;margin-top:-22px;font-size:34px;transform-origin:50% 0">🔔</div><div id="hillE" style="position:absolute;right:10px;bottom:22px;font-size:52px">⛰️</div><span id="ech" class="ab" style="left:10px;right:10px;bottom:4px">Tekan tombol untuk membunyikan lonceng.</span></div>
+  <button id="rg">🔔 Bunyikan lonceng</button>
+  <div class="out"><div class="box"><small>Jarak bukit</small><b id="o3a"></b></div><div class="box"><small>Panjang gelombang</small><b id="o3b"></b></div></div>
+  <div class="f">s = v × t ÷ 2 | λ = v ÷ f</div></div>
+
+ <div class="p" data-t="4. Kalor"><h2>4. Coklat Panas yang Mendingin</h2><p class="d">Kalor yang dilepas bergantung pada massa, kalor jenis, dan penurunan suhu (c air = 4.200 J/kg°C).</p>
+  <div class="ctl" data-sl="s4m|Massa|g|50|500|10|200;s4a|Suhu awal|°C|50|100|1|90;s4b|Suhu akhir|°C|20|90|1|60"></div>
+  <div class="stage"><div class="cup"><span class="sm"></span><span class="sm" style="animation-delay:.7s"></span><span class="sm" style="animation-delay:1.3s"></span>☕<div id="tnow">90 °C</div></div><div class="ab" style="position:static">Penurunan suhu</div><div style="height:16px;border-radius:8px;background:linear-gradient(90deg,#4FA6E8,#F5C84C,#E5533D);position:relative;margin-top:6px"><div id="mk" style="position:absolute;top:-4px;bottom:-4px;background:rgba(255,255,255,.35);border:2px solid #fff;border-radius:6px"></div></div></div>
+  <button id="cool">Dinginkan coklat</button>
+  <div class="out"><div class="box"><small>Perubahan suhu</small><b id="o4a"></b></div><div class="box"><small>Kalor dilepas</small><b id="o4b"></b></div></div>
+  <div class="f">Q = m × c × ΔT</div><div class="note" id="nt4"></div></div>
+
+ <div class="p" data-t="5. Troli"><h2>5. Troli Kado untuk Anak Panti</h2><p class="d">Hukum II Newton: percepatan sama dengan gaya total dibagi massa.</p>
+  <div class="ctl" data-sl="s5m|Massa troli|kg|5|50|1|25;s5F|Gaya dorong|N|0|100|1|35;s5f|Gaya gesek|N|0|50|1|10;s5t|Lama mendorong|s|0.5|5|0.5|2"></div>
+  <div class="stage" style="height:120px"><div id="live" class="ab" style="left:10px;top:8px">Atur gaya lalu tekan Dorong troli.</div><div id="cart" style="position:absolute;left:10px;bottom:18px;font-size:34px">🛒<span style="position:absolute;left:6px;top:-16px;font-size:16px">🎁🎁</span></div><div id="track" class="track"></div></div>
+  <button id="push">Dorong troli</button>
+  <div class="out"><div class="box"><small>Percepatan</small><b id="o5a"></b></div><div class="box"><small>Kecepatan akhir</small><b id="o5b"></b></div><div class="box"><small>Jarak tempuh</small><b id="o5c"></b></div></div>
+  <div class="f">a = (F − f) ÷ m | v = a × t | s = ½ a t²</div><div class="note" id="nt5"></div></div>
+</section>
+
+<div class="row" style="margin-top:14px"><button class="o" id="bS">📖 CERITA</button><button class="g" id="bQ">🎯 KUIS NATAL (skor <span id="sk">0</span>/5)</button></div>
+</div>
+
+<div class="modal" id="mQ"><div class="mb" id="qb"></div></div>
+<div class="modal" id="mS"><div class="mb">
+<h2>Cerita: Cahaya di Malam Natal Desa Cemara</h2>
+<p><b>1. Lampu yang Padam.</b> Di aula gereja, pohon Natal setinggi 2,4 m berdiri megah. Dina (12) dan adiknya Bima (9) membantu Kakek Yosef, mantan guru fisika, menyiapkan dekorasi. Saat Dina menyalakan lampu, <i>pluk!</i> seluruh 55 bohlam padam. “Rangkaian ini seri,” kata Kakek. “Satu putus, semua padam.” Tiap bohlam 4 V, jadi 4 × 55 = 220 V, dengan arus 0,1 A sehingga <b>P = 220 × 0,1 = 22 W</b> (0,11 kWh selama 5 jam). Setelah bohlam putus diganti, lampu menyala berkilauan.</p>
+<p><b>2. Bintang di Puncak Pohon.</b> Bima memasang bintang 0,5 kg di ketinggian 2,4 m. <b>Ep = mgh = 0,5 × 10 × 2,4 = 12 J.</b> Jika jatuh, v = √(2gh) = √48 ≈ <b>6,9 m/s</b>. “Ikat yang kuat!” kata Kakek.</p>
+<p><b>3. Lonceng dan Gema.</b> Lonceng 440 Hz dibunyikan, gema dari bukit terdengar 2 detik kemudian. <b>s = (340 × 2) ÷ 2 = 340 m</b> dan <b>λ = 340 ÷ 440 ≈ 0,77 m</b>.</p>
+<p><b>4. Coklat Panas.</b> Coklat 200 g turun dari 90 °C ke 60 °C. <b>Q = 0,2 × 4.200 × 30 = 25.200 J.</b></p>
+<p><b>5. Troli Kado.</b> Troli 25 kg didorong 35 N dengan gesekan 10 N, jadi <b>a = 25 ÷ 25 = 1 m/s²</b>. Setelah 2 detik, v = 2 m/s dan s = 2 m, lalu troli meluncur ke panggung tempat anak panti menunggu.</p>
+<p>Malam itu aula penuh cahaya, bunyi lonceng, aroma coklat, dan tawa. “Kek, fisika ada di mana-mana, bahkan di Natal,” kata Dina. “Betul,” jawab Kakek, “tetapi cinta dan kebersamaan yang membuatnya hangat.” <i>Selamat Natal.</i></p>
+<p><b>Misimu:</b> bantu Dina dan Bima mengantar kado ke cerobong, lalu jawab kuisnya!</p>
+<button class="o" data-close="mS">Tutup Cerita</button></div></div>
+
+<script>
+const $=id=>document.getElementById(id),g=10,vs=340,raf=requestAnimationFrame;
+const fm=(x,d=2)=>(+x.toFixed(d)).toLocaleString('id-ID',{maximumFractionDigits:d}),val=id=>+$(id).value;
+document.querySelectorAll('[data-sl]').forEach(c=>{c.innerHTML=c.dataset.sl.split(';').map(s=>{const[a,l,u,mn,mx,st,v]=s.split('|');return '<div><label>'+l+' <b><span id="'+a+'V">'+fm(+v)+'</span> '+u+'</b></label><input type="range" id="'+a+'" min="'+mn+'" max="'+mx+'" step="'+st+'" value="'+v+'"></div>'}).join('')});
+document.addEventListener('input',e=>{const l=$(e.target.id+'V');if(l&&e.target.type==='range')l.textContent=fm(+e.target.value)});
+function tabs(el,names,cb){names.forEach((n,i)=>{const b=document.createElement('button');b.className='tab';b.textContent=n;b.onclick=()=>{[...el.children].forEach((c,j)=>c.classList.toggle('on',i===j));cb(i)};el.appendChild(b)});el.children[0].click()}
+let cur=0;const secs=[...document.querySelectorAll('section.m')],pn=[...document.querySelectorAll('.p')];
+tabs($('nav'),secs.map(s=>s.dataset.t),i=>{cur=i;secs.forEach((s,j)=>s.hidden=i!==j)});
+tabs($('sub'),pn.map(p=>p.dataset.t),i=>pn.forEach((p,j)=>p.hidden=i!==j));
+
+function bgmk(W,H,GR,ns){const S=Array.from({length:60},()=>({x:Math.random()*W,y:Math.random()*ns,r:Math.random()*1.3+.4,p:Math.random()*6})),F=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.8,v:Math.random()*.7+.3}));
+return{sky(cx,n){const k=cx.createLinearGradient(0,0,0,H);k.addColorStop(0,'#08111F');k.addColorStop(1,'#1B3350');cx.fillStyle=k;cx.fillRect(0,0,W,H);S.forEach(s=>{cx.globalAlpha=.5+.5*Math.sin(n/600+s.p);cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()});cx.globalAlpha=1;cx.fillStyle='#E8F0F8';cx.fillRect(0,H-GR,W,GR)},
+snow(cx,n){cx.fillStyle='rgba(255,255,255,.85)';F.forEach(f=>{f.y+=f.v;f.x+=Math.sin(n/900+f.r)*.3;if(f.y>H-GR){f.y=-4;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()})}}}
+function house(cx,x,y,s){cx.save();cx.translate(x,y);cx.scale(s,s);cx.fillStyle='#8C4A2F';cx.fillRect(-22,-26,44,26);cx.fillStyle='#B33A2E';cx.beginPath();cx.moveTo(-28,-26);cx.lineTo(0,-46);cx.lineTo(28,-26);cx.fill();cx.fillStyle='#4A4A4A';cx.fillRect(8,-48,10,16);cx.fillStyle='#FFE08A';cx.fillRect(-14,-18,10,10);cx.fillStyle='#fff';cx.fillRect(-28,-27,56,3);cx.restore()}
+function gift(cx,x,y){cx.fillStyle='#D63A3A';cx.fillRect(x-7,y-7,14,14);cx.fillStyle='#F5D76E';cx.fillRect(x-1.5,y-7,3,14);cx.fillRect(x-7,y-1.5,14,3)}
+function beep(f){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),n=a.createGain();o.frequency.value=f;n.gain.setValueAtTime(.15,a.currentTime);n.gain.exponentialRampToValueAtTime(.001,a.currentTime+.5);o.connect(n);n.connect(a.destination);o.start();o.stop(a.currentTime+.5)}catch(e){}}
+
+/* ===== Game 1: Misi Kado (gerak parabola) ===== */
+const x1=$('c1').getContext('2d'),B1=bgmk(900,500,40,380),S1=.85,OX=24,X1=x=>OX+x*S1,Y1=y=>460-y*S1;
+let sh={on:0,t:0,pts:[],hit:0,ht:0,last:null},deliv=0;
+const hill=x=>{const h=val('g1h'),d=Math.abs(x-val('g1d'));return h<=0?0:d<=20?h:d>=170?0:h*(1-(d-20)/150)};
+function draw1(n){
+ const D=val('g1d'),Hh=val('g1h'),A=val('g1a')*Math.PI/180;
+ B1.sky(x1,n);x1.fillStyle='#F4EFC8';x1.beginPath();x1.arc(800,70,24,0,7);x1.fill();x1.fillStyle='#1B3350';x1.beginPath();x1.arc(809,64,22,0,7);x1.fill();
+ if(Hh>0){x1.fillStyle='#DCE7F2';x1.beginPath();x1.moveTo(X1(D-170),Y1(0));for(let x=D-170;x<=D+170;x+=5)x1.lineTo(X1(x),Y1(hill(x)));x1.lineTo(X1(D+170),Y1(0));x1.fill()}
+ const hx=X1(D),hy=Y1(Hh);house(x1,hx,hy,1);
+ x1.strokeStyle='rgba(255,224,138,.8)';x1.setLineDash([4,4]);x1.beginPath();x1.arc(hx+13,hy-48,16,0,7);x1.stroke();x1.setLineDash([]);
+ const px=X1(0),py=Y1(0)-16;x1.save();x1.translate(px,py);x1.rotate(-A);x1.fillStyle='#6B7A8A';x1.fillRect(0,-5,42,10);x1.restore();
+ x1.fillStyle='#C0392B';x1.fillRect(px-20,py,44,16);x1.strokeStyle='#D9B84A';x1.lineWidth=3;x1.beginPath();x1.moveTo(px-24,py+22);x1.lineTo(px+28,py+22);x1.stroke();x1.lineWidth=1;
+ x1.fillStyle='rgba(255,224,138,.7)';sh.pts.forEach((p,i)=>{if(i%2===0){x1.beginPath();x1.arc(X1(p.x),Y1(p.y),2,0,7);x1.fill()}});
+ if(sh.last)gift(x1,X1(sh.last.x),Y1(sh.last.y));
+ if(sh.hit&&n-sh.ht<1500){const k=(n-sh.ht)/1500;x1.strokeStyle='rgba(255,224,138,'+(1-k)+')';x1.lineWidth=3;for(let i=0;i<12;i++){const a=i*Math.PI/6,r=12+k*30;x1.beginPath();x1.moveTo(hx+13+Math.cos(a)*r,hy-48+Math.sin(a)*r);x1.lineTo(hx+13+Math.cos(a)*(r+10),hy-48+Math.sin(a)*(r+10));x1.stroke()}x1.lineWidth=1}
+ B1.snow(x1,n)}
+function step1(){
+ if(!sh.on)return;sh.t+=.05;
+ const v=val('g1v'),a=val('g1a')*Math.PI/180,x=v*Math.cos(a)*sh.t,y=v*Math.sin(a)*sh.t-.5*g*sh.t*sh.t;
+ sh.pts.push({x,y});sh.last={x,y:Math.max(y,0)};
+ if(Math.hypot(x-val('g1d'),y-val('g1h'))<18){fin1(1,x);return}
+ if(y<0||(sh.t>.3&&y<=hill(x))||x>1100){sh.last={x,y:Math.max(y,hill(x))};fin1(0,x)}}
+function fin1(hit,x){
+ sh.on=0;sh.hit=hit;sh.ht=performance.now();$('fire').disabled=false;const m=$('m1');
+ if(hit){deliv++;m.textContent='🎄 Kado masuk cerobong! Natal jadi lebih hangat.';m.style.color='var(--good)'}
+ else{m.textContent='Kado meleset dan mendarat di x ≈ '+Math.round(x)+' m. Coba ubah sudut atau kecepatan.';m.style.color='var(--accent)'}
+ const v=val('g1v'),a=val('g1a')*Math.PI/180;
+ $('i1').textContent='Waktu terbang '+fm(2*v*Math.sin(a)/g,1)+' s · Tinggi maks '+fm(Math.pow(v*Math.sin(a),2)/(2*g),0)+' m · Jangkauan datar '+fm(v*v*Math.sin(2*a)/g,0)+' m · Kado terkirim: '+deliv}
+$('fire').onclick=()=>{if(sh.on)return;sh={on:1,t:0,pts:[],hit:0,ht:0,last:{x:0,y:0}};$('fire').disabled=true;$('m1').textContent='Kado meluncur…';$('m1').style.color='var(--text)'};
+
+/* ===== Game 2: Kereta Luncur (gerak parabola horizontal) ===== */
+const x2=$('c2').getContext('2d'),B2=bgmk(900,420,40,220),S2=3,CH=22,X2=x=>x*S2,Y2=y=>380-y*S2;
+let sx=0,gf=null,hs=0,rd=1,sc2=0,over=0,wait=0;
+const tgt=()=>hs+13*1.35/S2,tFall=()=>Math.sqrt(2*Math.max(val('g2h')-CH,1)/g);
+function upHint(){const t=tFall(),d=val('g2v')*t;$('hint').textContent=$('hn').checked?'Waktu jatuh t = √(2h/g) = '+fm(t)+' s, jarak datar = v × t = '+fm(d,0)+' m. Jatuhkan saat kereta '+fm(d,0)+' m sebelum cerobong.':'Mode mahir: hitung sendiri dengan t = √(2h/g) dan s = v × t.'}
+$('hn').onchange=upHint;$('g2v').addEventListener('input',upHint);$('g2h').addEventListener('input',upHint);
+function newRd(){sx=0;gf=null;hs=Math.round(120+Math.random()*140);$('drop2').disabled=false;$('m2').textContent='Rumah ke-'+rd+' dari 5. Jatuhkan kado saat posisimu tepat.';$('m2').style.color='var(--text)'}
+function drop2(){if(gf||over||wait>0||cur!==1)return;gf={x:sx,y:val('g2h'),t:0};$('drop2').disabled=true}
+function step2(dt){
+ if(over)return;
+ if(wait>0){wait-=dt;if(wait<=0){rd++;if(rd>5){over=1;$('m2').textContent='Permainan selesai. Skor akhir kamu '+sc2+' / 5.'+(sc2>=4?' Hebat, kamu asisten Santa sejati!':' Coba lagi dengan petunjuk.');$('m2').style.color='var(--text)'}else newRd()}return}
+ const v=val('g2v');sx+=v*dt;if(sx>330)sx=0;
+ if(gf){gf.t+=dt;gf.x+=v*dt;gf.y=val('g2h')-.5*g*gf.t*gf.t;
+  if(gf.y<=CH){gf.y=CH;wait=1.6;const d=gf.x-tgt(),m=$('m2');
+   if(Math.abs(d)<=6){sc2++;$('sc2').textContent=sc2;m.textContent='🎄 Tepat! Kado masuk cerobong.';m.style.color='var(--good)'}
+   else{m.textContent='Meleset '+fm(Math.abs(d),0)+' m '+(d<0?'sebelum':'melewati')+' cerobong.';m.style.color='var(--accent)'}}}}
+function draw2(n){
+ B2.sky(x2,n);const hx=X2(hs),hy=Y2(0);house(x2,hx,hy,1.35);
+ x2.strokeStyle='rgba(255,224,138,.7)';x2.setLineDash([4,4]);x2.strokeRect(X2(tgt()-6),Y2(CH)-5,12*S2,10);x2.setLineDash([]);
+ const kx=X2(sx),ky=Y2(val('g2h'));x2.fillStyle='#C0392B';x2.fillRect(kx-18,ky-12,36,14);x2.fillStyle='#E8C25A';x2.fillRect(kx-22,ky+5,44,3);x2.font='20px sans-serif';x2.fillText('🦌',kx+20,ky+6);
+ if(!gf&&!over){x2.strokeStyle='rgba(255,255,255,.2)';x2.setLineDash([3,5]);x2.beginPath();x2.moveTo(kx,ky+8);x2.lineTo(kx,380);x2.stroke();x2.setLineDash([])}
+ if(gf)gift(x2,X2(gf.x),Y2(gf.y));B2.snow(x2,n)}
+$('drop2').onclick=drop2;$('c2').addEventListener('pointerdown',drop2);
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&cur===1){e.preventDefault();drop2()}});
+$('again').onclick=()=>{sc2=0;rd=1;over=0;wait=0;$('sc2').textContent=0;newRd()};
+newRd();upHint();
+
+let lt=0;function loop(n){const dt=Math.min((n-lt)/1000||0,.05);lt=n;if(cur===0){step1();draw1(n)}else if(cur===1){step2(dt);draw2(n)}raf(loop)}raf(loop);
+
+/* ===== Mini-simulasi ===== */
+function s1(){const n=val('s1n'),vb=val('s1v'),bad=$('s1x').checked,V=n*vb,P=V*.1;
+ $('o1a').textContent=fm(bad?0:V,1)+' V';$('o1b').textContent=bad?'0 W (padam)':fm(P,1)+' W';$('o1c').textContent=bad?'0 kWh':fm(P*5/1000,3)+' kWh';
+ const w=$('bulbs');w.innerHTML='';for(let i=0;i<n;i++){const d=document.createElement('div');d.className='bulb '+(bad?(i===Math.floor(n*.8)?'bad':''):'on');w.appendChild(d)}
+ $('nt1').textContent=bad?'Satu bohlam putus memutus satu-satunya jalur arus, sehingga semua bohlam padam.':(Math.abs(V-220)<.1?'Total 220 V: cocok dengan listrik rumah.':'Total '+fm(V,1)+' V tidak sama dengan 220 V listrik rumah.')}
+function s2(){const m=val('s2m'),h=val('s2h');$('o2a').textContent=fm(m*g*h,1)+' J';$('o2b').textContent=fm(Math.sqrt(2*g*h),1)+' m/s';const s=$('star');s.style.bottom=(6+h/4*130)+'px'}
+function s3(){const t=val('s3t'),f=val('s3f');$('o3a').textContent=fm(vs*t/2,0)+' m';$('o3b').textContent=fm(vs/f,2)+' m'}
+function steam(T){$('tnow').parentElement.style.setProperty('--steam',Math.max(.1,Math.min(1,(T-25)/65)))}
+function s4(){const m=val('s4m'),a=val('s4a'),b=val('s4b'),d=a-b;
+ $('o4a').textContent=fm(Math.max(d,0),0)+' °C';$('o4b').textContent=d>0?fm(m/1000*4200*d,0)+' J':'0 J';
+ $('nt4').textContent=d>0?'Dalam kJ: '+fm(m/1000*4200*d/1000,1)+' kJ.':'Suhu akhir harus lebih rendah dari suhu awal agar coklat melepas kalor.';
+ const lo=Math.max(0,(Math.min(a,b)-20)/.8),hi=Math.min(100,(Math.max(a,b)-20)/.8),k=$('mk');k.style.left=lo+'%';k.style.width=Math.max(1,hi-lo)+'%';$('tnow').textContent=a+' °C';steam(a)}
+function s5(){const m=val('s5m'),F=val('s5F'),f=val('s5f'),t=val('s5t'),a=F>f?(F-f)/m:0;
+ $('o5a').textContent=fm(a,2)+' m/s²';$('o5b').textContent=fm(a*t,2)+' m/s';$('o5c').textContent=fm(.5*a*t*t,2)+' m';
+ $('nt5').textContent=F<=f?'Gaya dorong belum melebihi gesekan, troli tetap diam.':'Gaya total = '+fm(F-f,0)+' N.'}
+$('sim').addEventListener('input',e=>{const i=e.target.id;if(i.startsWith('s1'))s1();else if(i.startsWith('s2'))s2();else if(i.startsWith('s3'))s3();else if(i.startsWith('s4'))s4();else if(i.startsWith('s5'))s5()});
+
+let busy={};
+function once(k,fn){if(busy[k])return;busy[k]=1;fn(()=>busy[k]=0)}
+function burst(el){const st=el.parentElement,x=el.offsetLeft+14,y=el.offsetTop+14;
+ for(let i=0;i<10;i++){const s=document.createElement('span');s.textContent='✨';s.style.cssText='position:absolute;left:'+x+'px;top:'+y+'px;font-size:14px;pointer-events:none';st.appendChild(s);const a=i/10*Math.PI*2;s.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.cos(a)*55+'px,'+Math.sin(a)*30+'px)',opacity:0}],{duration:700}).onfinish=()=>s.remove()}}
+$('d2').onclick=()=>once('d',done=>{
+ const h=val('s2h'),t=Math.sqrt(2*h/g),dur=t*1800,s=$('star'),b0=6+h/4*130,sv=$('sv'),t0=performance.now();
+ (function f(n){const p=Math.min(1,(n-t0)/dur);s.style.bottom=(b0-(b0-6)*p*p)+'px';s.style.transform='rotate('+(p*540)+'deg)';sv.textContent='t = '+fm(p*t)+' s | v = '+fm(g*p*t,1)+' m/s';
+  if(p<1)raf(f);else{burst(s);s.style.transform='';setTimeout(()=>{done();s2();sv.textContent='Tekan tombol untuk menjatuhkan bintang.'},1200)}})(t0)});
+function emit(stg,x0,x1,dur,n,gap){for(let i=0;i<n;i++)setTimeout(()=>{const r=document.createElement('div');r.className='ring';r.style.left=x0+'px';stg.appendChild(r);r.animate([{left:x0+'px',transform:'scale(.6)',opacity:.9},{left:x1+'px',transform:'scale(2.4)',opacity:.1}],{duration:dur,easing:'linear'}).onfinish=()=>r.remove()},i*gap)}
+$('rg').onclick=()=>once('r',done=>{
+ const t=val('s3t'),f=val('s3f'),stg=$('st3'),x0=50,x1=stg.clientWidth-85,gap=Math.max(110,Math.min(450,50000/f)),half=t*500,e=$('ech');
+ const sw=[{transform:'rotate(-25deg)'},{transform:'rotate(25deg)'},{transform:'rotate(-14deg)'},{transform:'rotate(0)'}];
+ $('bell').animate(sw,{duration:500});beep(f);e.textContent='Teng! Gelombang bunyi menuju bukit…';emit(stg,x0,x1,half,4,gap);
+ setTimeout(()=>{e.textContent='Bunyi mengenai bukit dan memantul kembali…';$('hillE').animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:400});emit(stg,x1,x0,half,4,gap)},half);
+ setTimeout(()=>{e.textContent='Gema terdengar setelah '+fm(t,1)+' s, jadi bukit berjarak '+fm(vs*t/2,0)+' m.';beep(f);$('bell').animate(sw,{duration:500});done()},t*1000+300)});
+$('cool').onclick=()=>once('c',done=>{
+ const m=val('s4m'),a=val('s4a'),b=val('s4b');if(a<=b){done();return}
+ const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/4000),T=a-(a-b)*p;$('tnow').textContent=T.toFixed(0)+' °C';steam(T);$('nt4').textContent='Kalor dilepas sejauh ini: '+fm(m/1000*4200*(a-T),0)+' J';if(p<1)raf(f);else done()})(t0)});
+function dust(stg,x){const d=document.createElement('span');d.textContent='💨';d.style.cssText='position:absolute;bottom:14px;font-size:16px;left:'+(x-8)+'px;pointer-events:none';stg.appendChild(d);d.animate([{transform:'translateX(0)',opacity:.9},{transform:'translateX(-34px)',opacity:0}],{duration:450}).onfinish=()=>d.remove()}
+$('push').onclick=()=>once('p',done=>{
+ const m=val('s5m'),F=val('s5F'),f=val('s5f'),t=val('s5t'),a=F>f?(F-f)/m:0,c=$('cart'),stg=c.parentElement,max=stg.clientWidth-80,lv=$('live');
+ if(!a){lv.textContent='Gaya dorong belum melebihi gesekan: troli diam.';done();return}
+ c.style.left='10px';const t0=performance.now();let ld=0;
+ (function fr(n){const el=Math.min(t,(n-t0)/1000),x=.5*a*el*el;c.style.left=(10+Math.min(max,x/10*max))+'px';$('track').style.backgroundPosition=(-x*30)+'px 0';
+  lv.textContent='t = '+fm(el,1)+' s | v = '+fm(a*el)+' m/s | s = '+fm(x)+' m';if(n-ld>110&&el<t){ld=n;dust(stg,c.offsetLeft)}
+  if(el<t)raf(fr);else done()})(t0)});
+s1();s2();s3();s4();s5();
+
+/* ===== Kuis & cerita ===== */
+const Q=[
+{q:'Satu rangkaian lampu seri berisi 55 bohlam, masing-masing 4 V. Berapa tegangan totalnya?',o:['55 V','110 V','220 V','440 V'],a:2,e:'Pada rangkaian seri tegangan dijumlahkan: 4 × 55 = 220 V.'},
+{q:'Bintang 0,5 kg dipasang di ketinggian 2,4 m (g = 10 m/s²). Berapa energi potensialnya?',o:['1,2 J','6 J','12 J','24 J'],a:2,e:'Ep = m × g × h = 0,5 × 10 × 2,4 = 12 J.'},
+{q:'Gema lonceng terdengar 2 detik setelah dibunyikan (v bunyi 340 m/s). Berapa jarak bukit?',o:['170 m','340 m','680 m','1.360 m'],a:1,e:'Bunyi pergi dan pulang, jadi s = v × t ÷ 2 = 340 m.'},
+{q:'Berapa kalor yang dilepas 200 g coklat panas saat turun dari 90 °C ke 60 °C? (c = 4.200 J/kg°C)',o:['12.600 J','25.200 J','50.400 J','252.000 J'],a:1,e:'Q = m × c × ΔT = 0,2 × 4.200 × 30 = 25.200 J.'},
+{q:'Troli 25 kg didorong gaya 35 N dan gesekan 10 N. Berapa percepatannya?',o:['0,4 m/s²','1 m/s²','1,4 m/s²','3,5 m/s²'],a:1,e:'Gaya total 35 − 10 = 25 N, sehingga a = 25 ÷ 25 = 1 m/s².'}];
+let qi=0,qs=0,ans=0;
+function rq(){const b=$('qb');let h='<h2>KUIS TAKTIS: FISIKA MALAM NATAL</h2><div class="skor">Skor: '+qs+' / 5</div>';
+ if(qi>=Q.length)h+='<p>Kuis selesai. Skor akhirmu <b>'+qs+' / 5</b>. '+(qs>=4?'Luar biasa, kamu siap jadi asisten Kakek Yosef!':'Baca lagi ceritanya, lalu coba ulangi.')+'</p><button class="g" id="qa">Ulangi Kuis</button> ';
+ else{const q=Q[qi];h+='<p><b>'+(qi+1)+'.</b> '+q.q+'</p>';q.o.forEach((t,i)=>h+='<button class="opt" data-i="'+i+'">'+t+'</button>');h+='<div class="exp" id="ex"></div><button id="qn" style="margin-top:12px;display:none">'+(qi===Q.length-1?'Lihat Skor':'Soal Berikutnya')+'</button> '}
+ h+='<button class="o" style="margin-top:12px" data-close="mQ">Tutup Kuis &amp; Lanjutkan</button>';b.innerHTML=h;
+ b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{if(ans)return;ans=1;const i=+o.dataset.i,q=Q[qi];if(i===q.a){qs++;o.classList.add('ok')}else{o.classList.add('no');b.querySelectorAll('.opt')[q.a].classList.add('ok')}
+  $('ex').textContent=q.e;$('qn').style.display='inline-block';$('sk').textContent=qs;b.querySelector('.skor').textContent='Skor: '+qs+' / 5'});
+ const n=$('qn');if(n)n.onclick=()=>{qi++;ans=0;rq()};const a=$('qa');if(a)a.onclick=()=>{qi=0;qs=0;ans=0;$('sk').textContent=0;rq()}}
+$('bQ').onclick=()=>{rq();$('mQ').classList.add('open')};$('bS').onclick=()=>$('mS').classList.add('open');
+document.addEventListener('click',e=>{const c=e.target.dataset&&e.target.dataset.close;if(c)$(c).classList.remove('open')});
+</script>
+</body>
+</html>
